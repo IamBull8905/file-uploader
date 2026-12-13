@@ -1,8 +1,7 @@
 const { body, validationResult, matchedData } = require("express-validator");
 const bcrypt = require("bcryptjs");
 const passport = require("../utilities/passport");
-const { PrismaClient } = require("../generated/prisma/client");
-const prisma = new PrismaClient();
+const prisma = require("../utilities/prisma");
 
 function isAuth(req, res, next) {
   if (req.isAuthenticated()) {

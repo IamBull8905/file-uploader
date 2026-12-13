@@ -1,8 +1,7 @@
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
 const bcrypt = require("bcryptjs");
-const { PrismaClient } = require("../generated/prisma/client");
-const prisma = new PrismaClient();
+const prisma = require("../utilities/prisma");
 
 passport.use(
   new LocalStrategy(async (username, password, done) => {

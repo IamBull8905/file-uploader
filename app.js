@@ -3,15 +3,10 @@ const path = require("node:path");
 const expressSession = require("express-session");
 require("dotenv/config");
 const passport = require("passport");
-const { PrismaPg } = require("@prisma/adapter-pg");
-const { PrismaClient } = require("./generated/prisma/client");
+const prisma = require("./utilities/prisma");
 const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
 const { authRouter } = require("./routers/authRouter");
 const { protectedRouter } = require("./routers/protectedRouter");
-
-const connectionString = `${process.env.DATABASE_URL}`;
-const adapter = new PrismaPg({ connectionString });
-const prisma = new PrismaClient({ adapter });
 
 const app = express();
 app.set("views", path.join(__dirname, "views"));

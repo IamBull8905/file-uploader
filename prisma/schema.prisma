@@ -12,6 +12,12 @@ datasource db {
   provider = "postgresql"
 }
 
+model Users {
+  id Int @id @default(autoincrement())
+  username String @db.VarChar(255)
+  password String @db.VarChar(255)
+}
+
 model Session {
   id        String   @id
   sid       String   @unique

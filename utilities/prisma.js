@@ -7,4 +7,4 @@ const adapter = new PrismaPg({ connectionString });
 
 const prisma = new PrismaClient({ adapter });
 
-module.exports = { prisma };
+module.exports = prisma;

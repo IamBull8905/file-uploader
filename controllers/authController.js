@@ -70,11 +70,27 @@ const insertCredentials = [
         if (err) {
           console.error(err);
         } else {
-          res.redirect("/protected/home")
+          res.redirect("/protected/home");
         }
       });
     } catch (err) {
-      res.send(`Error found ${err}. Try again later.`);
+      if (err.code === "P2002") {
+        return res.status(409).render("sign-up-form", {
+          errors: [{ msg: "Username is already taken." }],
+          username: req.body.username,
+          password: req.body.password,
+        });
+      } else {
+        return res.status(500).render("sign-up-form", {
+          errors: [
+            {
+              msg: "An unknown error has occured. Please try again later.",
+            },
+          ],
+          username: req.body.username,
+          password: "",
+        });
+      }
     }
   },
 ];

@@ -7,6 +7,7 @@ const prisma = require("./utilities/prisma");
 const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
 const { authRouter } = require("./routers/authRouter");
 const { protectedRouter } = require("./routers/protectedRouter");
+const { fileRouter } = require("./routers/fileRouter");
 
 const app = express();
 app.set("views", path.join(__dirname, "views"));
@@ -31,6 +32,7 @@ app.use(passport.session());
 app.use(express.urlencoded({ extended: false }));
 app.use("/auth", authRouter);
 app.use("/protected", protectedRouter);
+app.use("/files", fileRouter);
 
 app.get("/", (req, res) => {
   res.send("Renders homepage (unauthenticated) - wip");

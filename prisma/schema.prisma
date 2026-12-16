@@ -8,9 +8,10 @@ datasource db {
 }
 
 model Users {
-  id       Int    @id @default(autoincrement())
-  username String @unique @db.VarChar(255)
-  password String @db.VarChar(255)
+  id       Int       @id @default(autoincrement())
+  username String    @unique @db.VarChar(255)
+  password String    @db.VarChar(255)
+  folders  Folders[]
 }
 
 model Session {
@@ -18,4 +19,24 @@ model Session {
   sid       String   @unique
   data      String
   expiresAt DateTime
+}
+
+model Folders {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(255)
+  createdAt DateTime @default(now())
+  user      Users    @relation(fields: [userId], references: [id])
+  userId    Int
+  files     Files[]
+}
+
+model Files {
+  id           Int      @id @default(autoincrement())
+  originalName String   @db.VarChar(255)
+  uploadedAt   DateTime @default(now())
+  size         Int
+  mimeType     String
+  encoding     String
+  folder       Folders  @relation(fields: [folderId], references: [id])
+  folderId     Int
 }

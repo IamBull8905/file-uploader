@@ -1,7 +1,7 @@
 const { body, validationResult, matchedData } = require("express-validator");
 const bcrypt = require("bcryptjs");
 const passport = require("../utilities/passport");
-const prisma = require("../utilities/prisma");
+const { insertUserIntoDb } = require("../utilities/dbQueries");
 
 function isAuth(req, res, next) {
   if (req.isAuthenticated()) {
@@ -60,12 +60,7 @@ const insertCredentials = [
     const { username, password } = matchedData(req);
     try {
       const hashedPassword = await bcrypt.hash(password, 10);
-      const user = await prisma.users.create({
-        data: {
-          username: username,
-          password: hashedPassword,
-        },
-      });
+      const user = await insertUserIntoDb(username, hashedPassword);
       req.login(user, (err) => {
         if (err) {
           console.error(err);

@@ -6,6 +6,7 @@
     <title>Upload a file</title>
 </head>
 <body>
+    <%- include("partials/errors.ejs") %>
     <form action="/files/new" method="POST" enctype="multipart/form-data">
         <label for="fileInput">New File:</label>
         <input type="file" id="fileInput" name="fileInput" required>

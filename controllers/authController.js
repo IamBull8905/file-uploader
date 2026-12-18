@@ -65,7 +65,7 @@ const insertCredentials = [
         if (err) {
           console.error(err);
         } else {
-          res.redirect("/protected/home");
+          res.redirect("/folders/");
         }
       });
     } catch (err) {
@@ -101,7 +101,7 @@ const loginUser = [
       });
     }
     passport.authenticate("local", {
-      successRedirect: "/protected/home",
+      successRedirect: "/folders/",
       failureRedirect: "/auth/login",
       failureMessage: true,
     })(req, res, next);

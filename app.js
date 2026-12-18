@@ -6,7 +6,6 @@ const passport = require("passport");
 const prisma = require("./utilities/prisma");
 const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
 const { authRouter } = require("./routers/authRouter");
-const { protectedRouter } = require("./routers/protectedRouter");
 const { fileRouter } = require("./routers/fileRouter");
 const { folderRouter } = require("./routers/folderRouter");
 
@@ -32,7 +31,6 @@ app.use(
 app.use(passport.session());
 app.use(express.urlencoded({ extended: false }));
 app.use("/auth", authRouter);
-app.use("/protected", protectedRouter);
 app.use("/files", fileRouter);
 app.use("/folders", folderRouter);
 

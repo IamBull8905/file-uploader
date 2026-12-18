@@ -26,15 +26,13 @@ const createFolder = [
     const { folderName } = matchedData(req);
     const userId = req.user.id;
     await insertFolderIntoDb(folderName, userId);
-    res.redirect("/protected/home");
+    res.redirect("/folders/");
   },
 ];
 
 async function showUserFolders(req, res) {
-  return getUserFoldersFromDb(req.user.id);
-  // need to change it so it renders the authenticated homepage with the folders
+  let folders = await getUserFoldersFromDb(req.user.id);
+  res.render("protected-dashboard", { folders: folders });
 }
-
-
 
 module.exports = { createFolder, showUserFolders };

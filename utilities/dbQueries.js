@@ -27,4 +27,24 @@ async function getUserFoldersFromDb(userId) {
   return folders;
 }
 
-module.exports = { insertUserIntoDb, insertFolderIntoDb, getUserFoldersFromDb };
+async function getSpecificFolderFromDb(folderId) {
+  const folder = await prisma.folders.findUnique({
+    where: { id: Number(folderId) },
+  });
+  return folder;
+}
+
+async function updateFolderInDb(newFolderName, folderId) {
+  await prisma.folders.update({
+    where: { id: folderId },
+    data: { name: newFolderName },
+  });
+}
+
+module.exports = {
+  insertUserIntoDb,
+  insertFolderIntoDb,
+  getUserFoldersFromDb,
+  getSpecificFolderFromDb,
+  updateFolderInDb,
+};

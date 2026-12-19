@@ -2,6 +2,8 @@ const { body, validationResult, matchedData } = require("express-validator");
 const {
   insertFolderIntoDb,
   getUserFoldersFromDb,
+  getSpecificFolderFromDb,
+  updateFolderInDb,
 } = require("../utilities/dbQueries");
 
 const folderNameChecks = [
@@ -35,4 +37,32 @@ async function showUserFolders(req, res) {
   res.render("protected-dashboard", { folders: folders });
 }
 
-module.exports = { createFolder, showUserFolders };
+async function getSpecificFolder(req, res, next) {
+  let requestedFolder = await getSpecificFolderFromDb(req.params.id);
+  req.folderToModify = requestedFolder;
+  next();
+}
+
+const updateFolder = [
+  ...folderNameChecks,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("update-folder-form", {
+        errors: errors.array(),
+        folder: req.folderToModify,
+      });
+    }
+    const { folderName } = matchedData(req);
+    const folderId = req.folderToModify.id;
+    await updateFolderInDb(folderName, folderId);
+    res.redirect("/folders/");
+  },
+];
+
+module.exports = {
+  createFolder,
+  showUserFolders,
+  getSpecificFolder,
+  updateFolder,
+};

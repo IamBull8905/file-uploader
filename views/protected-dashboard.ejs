@@ -9,7 +9,6 @@
     <h1>Your Folders:</h1>
     <div class="all-folders-container">
         <% folders.forEach((folder) => { %>
-            <%console.log(folder)%>
             <%- include('partials/folders', {folder: folder}); %>
         <% }); %>
     </div>

@@ -2,7 +2,8 @@
     <h1 class="folder-name"><%=locals.folder.name %></h1>
     <p class="created-at"><%=locals.folder.createdAt %></p>
     <div class="button-interactions">
-        <button class="update-folder">...</button> <!--Subject to change bc it might be a form/anchor tag instead-->
-        <button class="view-folder-contents">View Contents</button> <!--might be an anchor tag instead-->
+        <a href="#" class="view-folder-contents">View Contents</a>
+        <a href="/folders/update/<%=locals.folder.id %>" class="update-folder">Update Folder</a>
+        <a href="#" class="delete-folder">Delete Folder</a>
     </div>
 </div>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Folder</title>
+</head>
+<body>
+    <%- include("partials/errors.ejs") %>
+    <form action="/folders/update/<%=locals.folder.id%>" method="POST">
+        <label for="folderName">Name of Folder:</label>
+        <input type="text" id="folderName" name="folderName" max="255" value="<%=locals.folder.name || '' %>" required>
+        <button type="submit">Update Folder</button>
+    </form>
+</body>
+</html>

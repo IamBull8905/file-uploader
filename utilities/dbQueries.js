@@ -41,10 +41,17 @@ async function updateFolderInDb(newFolderName, folderId) {
   });
 }
 
+async function deleteFolderInDb(folderId) {
+  await prisma.folders.delete({
+    where: { id: folderId },
+  });
+}
+
 module.exports = {
   insertUserIntoDb,
   insertFolderIntoDb,
   getUserFoldersFromDb,
   getSpecificFolderFromDb,
   updateFolderInDb,
+  deleteFolderInDb,
 };

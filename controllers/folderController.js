@@ -4,6 +4,7 @@ const {
   getUserFoldersFromDb,
   getSpecificFolderFromDb,
   updateFolderInDb,
+  deleteFolderInDb,
 } = require("../utilities/dbQueries");
 
 const folderNameChecks = [
@@ -60,9 +61,15 @@ const updateFolder = [
   },
 ];
 
+async function deleteSpecificFolder(req, res) {
+  await deleteFolderInDb(req.folderToModify.id);
+  res.redirect("/folders/");
+}
+
 module.exports = {
   createFolder,
   showUserFolders,
   getSpecificFolder,
   updateFolder,
+  deleteSpecificFolder,
 };

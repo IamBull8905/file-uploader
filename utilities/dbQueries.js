@@ -27,10 +27,17 @@ async function getUserFoldersFromDb(userId) {
   return folders;
 }
 
-async function getSpecificFolderFromDb(folderId) {
-  const folder = await prisma.folders.findUnique({
-    where: { id: Number(folderId) },
-  });
+async function getSpecificFolderFromDb(folderId, folderName) {
+  let folder = null;
+  if (folderId) {
+    folder = await prisma.folders.findUnique({
+      where: { id: folderId },
+    });
+  } else {
+    folder = await prisma.folders.findFirst({
+      where: { name: folderName },
+    });
+  }
   return folder;
 }
 
@@ -47,6 +54,24 @@ async function deleteFolderInDb(folderId) {
   });
 }
 
+async function insertFileInDb(
+  originalName,
+  size,
+  mimeType,
+  encoding,
+  folderId,
+) {
+  await prisma.files.create({
+    data: {
+      originalName: originalName,
+      size: size,
+      mimeType: mimeType,
+      encoding: encoding,
+      folderId: folderId,
+    },
+  });
+}
+
 module.exports = {
   insertUserIntoDb,
   insertFolderIntoDb,
@@ -54,4 +79,5 @@ module.exports = {
   getSpecificFolderFromDb,
   updateFolderInDb,
   deleteFolderInDb,
+  insertFileInDb,
 };

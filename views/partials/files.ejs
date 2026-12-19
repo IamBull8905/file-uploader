@@ -1,0 +1,10 @@
+<div class="file-container">
+    <h1 class="file-name"><%=locals.file.originalName %></h1>
+    <ul class="file-interactions">
+        <a href="/files/<%=file.id%>/details">View details</a>
+        <a href="/files/<%=file.id%>/download">Download file</a>
+        <form action="/files/<%=file.id%>/delete" method="POST">
+            <button type="submit">Delete file</button>
+        </form>
+    </ul>
+</div>

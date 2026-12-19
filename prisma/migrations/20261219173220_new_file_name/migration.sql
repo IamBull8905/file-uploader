@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Files" ADD COLUMN     "newName" VARCHAR(255) NOT NULL DEFAULT '';

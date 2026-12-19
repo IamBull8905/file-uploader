@@ -5,6 +5,7 @@ const {
   getSpecificFolderFromDb,
   updateFolderInDb,
   deleteFolderInDb,
+  getAllFilesFromDb,
 } = require("../utilities/dbQueries");
 
 const folderNameChecks = [
@@ -39,7 +40,7 @@ async function showUserFolders(req, res) {
 }
 
 async function getSpecificFolder(req, res, next) {
-  let requestedFolder = await getSpecificFolderFromDb(req.params.id);
+  let requestedFolder = await getSpecificFolderFromDb(req.params.id, null);
   req.folderToModify = requestedFolder;
   next();
 }
@@ -66,10 +67,16 @@ async function deleteSpecificFolder(req, res) {
   res.redirect("/folders/");
 }
 
+async function showSpecificFolderContents(req, res) {
+  const files = await getAllFilesFromDb(req.folderToModify.id);
+  res.render("folder-contents", { files: files });
+}
+
 module.exports = {
   createFolder,
   showUserFolders,
   getSpecificFolder,
   updateFolder,
   deleteSpecificFolder,
+  showSpecificFolderContents,
 };

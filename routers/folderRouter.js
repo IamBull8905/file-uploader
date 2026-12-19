@@ -1,6 +1,6 @@
 const { Router } = require("express");
 const { isAuth } = require("../controllers/authController");
-const { createFolder, showUserFolders, getSpecificFolder, updateFolder, deleteSpecificFolder } = require("../controllers/folderController");
+const { createFolder, showUserFolders, getSpecificFolder, updateFolder, deleteSpecificFolder, showSpecificFolderContents } = require("../controllers/folderController");
 
 const folderRouter = Router();
 
@@ -19,5 +19,7 @@ folderRouter.get("/update/:id", isAuth, getSpecificFolder, (req, res) => {
 folderRouter.post("/update/:id", isAuth, getSpecificFolder, updateFolder);
 
 folderRouter.post("/delete/:id", isAuth, getSpecificFolder, deleteSpecificFolder);
+
+folderRouter.get("/contents/:id", isAuth, getSpecificFolder, showSpecificFolderContents)
 
 module.exports = { folderRouter };

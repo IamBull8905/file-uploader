@@ -2,7 +2,7 @@
   <h1 class="folder-name"><%=locals.folder.name %></h1>
   <p class="created-at"><%=locals.folder.createdAt %></p>
   <div class="button-interactions">
-    <a href="#" class="view-folder-contents">View Contents</a>
+    <a href="/folders/contents/<%=locals.folder.id %>" class="view-folder-contents">View Contents</a>
     <a href="/folders/update/<%=locals.folder.id %>" class="update-folder"
       >Update Folder</a
     >

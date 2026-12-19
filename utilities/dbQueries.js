@@ -31,7 +31,7 @@ async function getSpecificFolderFromDb(folderId, folderName) {
   let folder = null;
   if (folderId) {
     folder = await prisma.folders.findUnique({
-      where: { id: folderId },
+      where: { id: Number(folderId) },
     });
   } else {
     folder = await prisma.folders.findFirst({
@@ -56,6 +56,7 @@ async function deleteFolderInDb(folderId) {
 
 async function insertFileInDb(
   originalName,
+  filename,
   size,
   mimeType,
   encoding,
@@ -64,12 +65,35 @@ async function insertFileInDb(
   await prisma.files.create({
     data: {
       originalName: originalName,
+      newName: filename,
       size: size,
       mimeType: mimeType,
       encoding: encoding,
       folderId: folderId,
     },
   });
+}
+
+async function getSpecificFileDetails(fileId) {
+  const details = await prisma.files.findUnique({
+    where: {id: Number(fileId)},
+    select: { originalName: true, uploadedAt: true, size: true, mimeType: true}
+  });
+  return details;
+}
+
+async function getSpecificFileFromDb(fileId) {
+  const file = await prisma.files.findUnique({
+    where: {id: Number(fileId)}
+  });
+  return file;
+}
+
+async function getAllFilesFromDb(folderId) {
+  const files = await prisma.files.findMany({
+    where: {folderId: Number(folderId)}
+  });
+  return files;
 }
 
 module.exports = {
@@ -80,4 +104,7 @@ module.exports = {
   updateFolderInDb,
   deleteFolderInDb,
   insertFileInDb,
+  getSpecificFileDetails,
+  getSpecificFileFromDb,
+  getAllFilesFromDb,
 };

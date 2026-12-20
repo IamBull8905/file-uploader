@@ -1,4 +1,5 @@
 const multer = require("multer");
+const supabase = require("../utilities/supabase");
 const path = require("path");
 const { getSpecificFolderFromDb, insertFileInDb, getSpecificFileDetails, getSpecificFileFromDb } = require("../utilities/dbQueries");
 const upload = multer({ dest: path.join(__dirname, "../public/uploads") });
@@ -14,7 +15,13 @@ function uploadFile(req, res, next) {
 
 async function linkFileToFolder(req, res) {
   const folderToLink = await getSpecificFolderFromDb(null, req.body.Folder);
-  console.log(req.file);
+  const { data, error } = await supabase.storage.from('user-files').upload(`${req.user.id}/${req.body.Folder}/${req.file.filename}`, req.file, {
+  contentType: req.file.mimetype})
+  if (error) {
+    throw error;
+  }
+  console.log(data);
+
   await insertFileInDb(req.file.originalname, req.file.filename, req.file.size, req.file.mimetype, req.file.encoding, folderToLink.id)
   res.send("file uploaded & linked successfully");
 }

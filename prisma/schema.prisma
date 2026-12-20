@@ -33,11 +33,12 @@ model Folders {
 model Files {
   id           Int      @id @default(autoincrement())
   originalName String   @db.VarChar(255)
-  newName      String   @db.VarChar(255) @default("")
+  newName      String   @default("") @db.VarChar(255)
   uploadedAt   DateTime @default(now())
   size         Int
   mimeType     String
   encoding     String
+  url          String @default("")
   folder       Folders  @relation(fields: [folderId], references: [id], onDelete: Cascade)
   folderId     Int
 }

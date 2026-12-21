@@ -6,7 +6,7 @@
       <video src="<%= details.url %>" controls></video>
   <% } else if (details.mimeType.startsWith("audio/")) { %>
     <audio src="<%= details.url %>" controls></audio>
-  <% }
+  <% } %>
   <ul class="file-information">
     <li class="upload-time"><%=locals.details.uploadedAt%></li>
     <li class="file-size"><%=locals.details.size%> bytes</li>

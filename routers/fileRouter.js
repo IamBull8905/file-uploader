@@ -1,6 +1,11 @@
 const { Router } = require("express");
 const { isAuth } = require("../controllers/authController");
-const { uploadFile, linkFileToFolder, showFileDetails, downloadFile } = require("../controllers/fileController");
+const {
+  uploadFile,
+  linkFileToFolder,
+  showFileDetails,
+  downloadFile,
+} = require("../controllers/fileController");
 const { getUserFoldersFromDb } = require("../utilities/dbQueries");
 
 const fileRouter = Router();

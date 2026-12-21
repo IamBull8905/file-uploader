@@ -1,7 +1,8 @@
 const multer = require("multer");
 const supabase = require("../utilities/supabase");
 const path = require("path");
-const { getSpecificFolderFromDb, insertFileInDb, getSpecificFileDetails, getSpecificFileFromDb } = require("../utilities/dbQueries");
+const fs = require("fs");
+const { getSpecificFolderFromDb, insertFileInDb, getSpecificFileDetails, getSpecificFileFromDb, checkOwnership } = require("../utilities/dbQueries");
 const upload = multer({ dest: path.join(__dirname, "../public/uploads") });
 
 function uploadFile(req, res, next) {
@@ -15,27 +16,45 @@ function uploadFile(req, res, next) {
 
 async function linkFileToFolder(req, res) {
   const folderToLink = await getSpecificFolderFromDb(null, req.body.Folder);
-  const { data, error } = await supabase.storage.from('user-files').upload(`${req.user.id}/${req.body.Folder}/${req.file.filename}`, req.file, {
-  contentType: req.file.mimetype})
+  const filePath = `${req.user.id}/${req.body.Folder}/${req.file.filename}`;
+  const fileBuffer = fs.readFileSync(req.file.path);
+
+  const { data, error } = await supabase.storage.from('store-user-files').upload(filePath, fileBuffer, {
+  contentType: req.file.mimetype});
   if (error) {
     throw error;
   }
-  console.log(data);
-
-  await insertFileInDb(req.file.originalname, req.file.filename, req.file.size, req.file.mimetype, req.file.encoding, folderToLink.id)
+  await insertFileInDb(req.file.originalname, req.file.filename, req.file.size, req.file.mimetype, req.file.encoding, filePath, folderToLink.id)
   res.send("file uploaded & linked successfully");
 }
 
 async function showFileDetails(req, res) {
+  const actualUser = await checkOwnership(req.params.id);
+  if (Number(actualUser.userId) !== req.user.id) {
+    return res.status(403).send("You do not have access to look at this file!");
+  }
   const fileDetails = await getSpecificFileDetails(req.params.id);
+  const {data, error} = await supabase.storage.from('store-user-files').createSignedUrl(fileDetails.path, 60);
+  if (error) {
+    throw error;
+  }
+  delete fileDetails.path;
+  fileDetails.url = data.signedUrl;
+  console.log(fileDetails);
   res.render("file-details", {details: fileDetails})
 }
 
 async function downloadFile(req, res) {
-  const fileId = req.params.id;
-  const fileToDownload = await getSpecificFileFromDb(fileId);
-  res.type(fileToDownload.newName);
-  res.download(path.join(__dirname, "../public/uploads", fileToDownload.newName));
+  const actualUser = await checkOwnership(req.params.id);
+  if (Number(actualUser.userId) !== req.user.id) {
+    return res.status(403).send("You do not have access to look at this file!");
+  }
+  const fileToDownload = await getSpecificFileFromDb(req.params.id);
+  const { data, error } = await supabase.storage.from('store-user-files').createSignedUrl(fileToDownload.path, 60, {download: true});
+  res.redirect(data.signedUrl);
+  if (error) {
+    throw error;
+  }
 }
 
 module.exports = { uploadFile, linkFileToFolder, showFileDetails, downloadFile };

@@ -1,5 +1,14 @@
 <div class="file-details-container">
   <h1 class="file-name"><%=locals.details.originalName%></h1>
+  <% if (details.mimeType.startsWith("image/")) { %>
+    <img src="<%= details.url %>" alt="<%= details.originalName %>" />
+  <% } else if (details.mimeType.startsWith("video/")) { %>
+      <video src="<%= details.url %>" controls></video>
+  <% } else if (details.mimeType.startsWith("audio/")) { %>
+    <audio src="<%= details.url %>" controls></audio>
+  <% } else { %>
+    <a href="<%= details.url %>" target="_blank" rel="noopener noreferrer">Open or download <%= details.originalName %></a>
+  <% } %>
   <ul class="file-information">
     <li class="upload-time"><%=locals.details.uploadedAt%></li>
     <li class="file-size"><%=locals.details.size%> bytes</li>

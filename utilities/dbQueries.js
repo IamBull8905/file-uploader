@@ -60,6 +60,7 @@ async function insertFileInDb(
   size,
   mimeType,
   encoding,
+  path,
   folderId,
 ) {
   await prisma.files.create({
@@ -69,6 +70,7 @@ async function insertFileInDb(
       size: size,
       mimeType: mimeType,
       encoding: encoding,
+      path: path,
       folderId: folderId,
     },
   });
@@ -76,22 +78,41 @@ async function insertFileInDb(
 
 async function getSpecificFileDetails(fileId) {
   const details = await prisma.files.findUnique({
-    where: {id: Number(fileId)},
-    select: { originalName: true, uploadedAt: true, size: true, mimeType: true}
+    where: { id: Number(fileId) },
+    select: {
+      originalName: true,
+      uploadedAt: true,
+      size: true,
+      mimeType: true,
+      path: true,
+    },
   });
   return details;
 }
 
+async function checkOwnership(fileId) {
+  const file = await prisma.files.findUnique({
+    where: { id: Number(fileId) },
+    select: { folderId: true },
+  });
+
+  const user = await prisma.folders.findUnique({
+    where: { id: file.folderId },
+    select: { userId: true },
+  });
+  return user;
+}
+
 async function getSpecificFileFromDb(fileId) {
   const file = await prisma.files.findUnique({
-    where: {id: Number(fileId)}
+    where: { id: Number(fileId) },
   });
   return file;
 }
 
 async function getAllFilesFromDb(folderId) {
   const files = await prisma.files.findMany({
-    where: {folderId: Number(folderId)}
+    where: { folderId: Number(folderId) },
   });
   return files;
 }
@@ -105,6 +126,7 @@ module.exports = {
   deleteFolderInDb,
   insertFileInDb,
   getSpecificFileDetails,
+  checkOwnership,
   getSpecificFileFromDb,
   getAllFilesFromDb,
 };

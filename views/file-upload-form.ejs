@@ -8,7 +8,7 @@
 <body>
     <%- include("partials/errors.ejs") %>
     <form action="/files/new" method="POST" enctype="multipart/form-data">
-        <label for="fileInput">New File:</label>
+        <label for="fileInput">New File (must be image/video/audio file & less than 10MB):</label>
         <input type="file" id="fileInput" name="fileInput" required>
         <label for="destinationFolder">Destination Folder:</label>
         <select name="Folder">

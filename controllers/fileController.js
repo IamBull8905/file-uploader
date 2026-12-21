@@ -15,6 +15,14 @@ function uploadFile(req, res, next) {
 }
 
 async function linkFileToFolder(req, res) {
+  if (!req.file.mimetype.startsWith("image/") && !req.file.mimetype.startsWith("video/") && !req.file.mimetype.startsWith("audio/")) {
+    throw new Error("Your file type is not supported in this app (must be /image, /video, /audio!");
+  };
+
+  if (req.file.size > 10000000) {
+    throw new Error("Your file is too large!");
+  }
+
   const folderToLink = await getSpecificFolderFromDb(null, req.body.Folder);
   const filePath = `${req.user.id}/${req.body.Folder}/${req.file.filename}`;
   const fileBuffer = fs.readFileSync(req.file.path);
@@ -40,7 +48,6 @@ async function showFileDetails(req, res) {
   }
   delete fileDetails.path;
   fileDetails.url = data.signedUrl;
-  console.log(fileDetails);
   res.render("file-details", {details: fileDetails})
 }
 
